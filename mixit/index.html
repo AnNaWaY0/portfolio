@@ -372,7 +372,7 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
   <div class="marq" aria-hidden="true"><span>Thank you.</span><span>Keep mixing.</span><span>Thank you.</span><span>Keep mixing.</span></div>
   <div class="wrap">
     <div class="end-grid"><a class="cta" href="#story"><span class="ball">↑</span>Play it again</a></div>
-    <div class="foot lab"><span>© 2026 Anna Stashko</span><a href="https://www.behance.net/annaannasta" target="_blank" rel="noopener">Behance ↗</a><a href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a href="../index.html#product">All product projects</a><a href="#hero">Back to top ↑</a></div>
+    <div class="foot lab"><span>© 2026 Anna Stashko</span><a href="https://www.linkedin.com/in/anna-stashko-design/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a href="../index.html#product">All product projects</a><a href="#hero">Back to top ↑</a></div>
   </div>
 </section>
 </main>
@@ -388,7 +388,7 @@ const N=134, story=$('#story'), cv=$('#seq'), ctx=cv.getContext('2d');
 const isPhone=()=>innerWidth<=900;
 // pinned length: about 6.5 screens on desktop, 5 on phones
 const TAIL=1.0; // one screen of scroll at the end of the film = the dive into the screen
-const sizeStory=()=>{ story.style.height=(isPhone()?280:340)+'svh'; };
+const sizeStory=()=>{ story.style.height=(isPhone()?340:420)+'svh'; };
 const tailPx=()=>innerHeight*TAIL; const filmLen=()=>story.offsetHeight-innerHeight-tailPx();
 sizeStory();
 
@@ -416,17 +416,19 @@ loadHi(0).then(()=>draw(cur));
       loadHi(i).then(()=>{ busy--; if(Math.abs(i-cur)<3) draw(cur); next(); }); } };
   next(); })();
 function fit(){ const dpr=Math.min(2,devicePixelRatio||1); cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; draw(cur); }
-function draw(i){ const f=frameFor(i); if(!f) return; const im=f.im; const W=cv.width, H=cv.height, iw=1440, ih=810;
-  // desktop: cover, nudged so the object sits a bit right of centre; phone: fit width, object kept in the lower half
+function draw(i){ const f=frameFor(i); if(!f) return; const im=f.im; const W=cv.width, H=cv.height, iw=1440, ih=810, dpr=W/innerWidth;
+  // desktop: the whole frame fits below the nav (nothing of the object is cut); phone: fit width, object in the lower half
   let s, x, y;
   if(isPhone()){ s=W/iw*1.45; x=(W-iw*s)/2; y=H-ih*s-H*.06; }
-  else { s=Math.min(W/iw,H/ih); x=(W-iw*s)/2; y=(H-ih*s)/2; }   // contain: every caption of the film stays on screen
-  ctx.fillStyle='#111111'; ctx.fillRect(0,0,W,H); if(f.sw) ctx.drawImage(im,f.sx,f.sy,f.sw,f.sh,x,y,iw*s,ih*s); else ctx.drawImage(im,x,y,iw*s,ih*s);
-  // melt the film's edges into the page background (same #111)
-  const fade=(x0,y0,x1,y1)=>{ const g=ctx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,'#111111'); g.addColorStop(1,'rgba(17,17,17,0)'); return g; };
-  const ey=Math.max(0,y)+H*.04, ex=Math.max(0,x)+W*.02;
-  ctx.fillStyle=fade(0,0,0,ey); ctx.fillRect(0,0,W,ey); ctx.fillStyle=fade(0,H,0,H-ey); ctx.fillRect(0,H-ey,W,ey);
-  if(x>1){ ctx.fillStyle=fade(0,0,ex,0); ctx.fillRect(0,0,ex,H); ctx.fillStyle=fade(W,0,W-ex,0); ctx.fillRect(W-ex,0,ex,H); } }
+  else { const top=76*dpr, room=H-top-28*dpr; s=Math.min(W/iw,room/ih); x=(W-iw*s)/2; y=top+(room-ih*s)/2; }
+  const w=iw*s, h=ih*s;
+  if(f.sw) ctx.drawImage(im,f.sx,f.sy,f.sw,f.sh,x,y,w,h); else ctx.drawImage(im,x,y,w,h);
+  // the space around the frame takes the frame's own edge colours (top, sides, bottom), so the film has no visible border
+  const px=(sx,sy)=>{ try{ const d=ctx.getImageData(Math.max(0,Math.min(W-1,Math.round(sx))),Math.max(0,Math.min(H-1,Math.round(sy))),1,1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; }catch(_){ return '#111111'; } };
+  const cT=px(x+w*.02,y+2), cB=px(x+w*.02,y+h-3), cS=px(x+2,y+h*.5);
+  if(y>0){ ctx.fillStyle=cT; ctx.fillRect(0,0,W,Math.ceil(y)); }
+  if(y+h<H){ ctx.fillStyle=cB; ctx.fillRect(0,Math.floor(y+h),W,H-Math.floor(y+h)); }
+  if(x>0){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,cT); g.addColorStop(.5,cS); g.addColorStop(1,cB); ctx.fillStyle=g; ctx.fillRect(0,y,Math.ceil(x),h); ctx.fillRect(Math.floor(x+w),y,W-Math.floor(x+w),h); } }
 addEventListener('resize',()=>{ sizeStory(); fit(); });
 fit();
 
@@ -469,48 +471,17 @@ if(window.gsap && window.ScrollTrigger){
 }
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=a.getAttribute('href')==='#hero'?0:$(a.getAttribute('href')); if(t===null) return; e.preventDefault(); lenis?lenis.scrollTo(t,{offset:-80}):(t===0?scrollTo(0,0):t.scrollIntoView({behavior:'smooth'})); });
 
-// ---- chapters (Anna, 30.11): the first scroll plays the film to the moment the console comes apart
-// and waits; after that the film simply follows the viewer's scroll, both ways. A thin line with five
-// chapter ticks shows where you are; every chapter can be clicked.
-const STOPS=[0,88,133];   // start · Take it apart · the end: closed, the dark screen before it lights up
-const storyTop=()=>story.getBoundingClientRect().top+(lenis?lenis.scroll:scrollY);
-const stopY=k=>storyTop()+filmLen()*STOPS[k]/(N-1);
+// ---- the film (Anna 30.11): plain scroll, no wheel interception (so trackpad inertia never stalls the page).
+// The scroll plays the console apart, holds on the exploded view for a while (the "stop"), then plays 1:1
+// until it is closed again and the dark screen fills the frame; then the blur hands over to the game block.
+const HOLD_A=.38, HOLD_B=.58, F_OPEN=88;   // share of the film's scroll: opening · hold · closing
 const curY=()=>lenis?lenis.scroll:scrollY;
-const rail=$('#mxr'), railB=[], railF=rail&&rail.querySelector('.mxr-line');
-railB.forEach((b,j)=>b.style.setProperty('--at',(STOPS[j+1]/(N-1)).toFixed(4)));
+const rail=$('#mxr'), railF=rail&&rail.querySelector('.mxr-line');
 const absTop=el=>{ let y=0; for(;el;el=el.offsetParent) y+=el.offsetTop; return y; };
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-let playing=false, target=null, lastW=0;
-function railUpdate(){ if(!rail) return; let k=0; for(let i=1;i<STOPS.length;i++) if(cur>=STOPS[i]-1) k=i;
-  railF.style.setProperty('--p',(cur/(N-1)).toFixed(4));
-  railB.forEach((b,j)=>{ const i=j+1; b.classList.toggle('done',k>i); b.classList.toggle('cur',k===i); }); }
-const _update=update; update=function(p){ _update(p); railUpdate(); };
-function railVis(){ const y=curY(), a=stopY(0)-innerHeight*.3, b=stopY(STOPS.length-1)+innerHeight*.12; rail&&rail.classList.toggle('on',y>=a&&y<b); }
-function glide(y,dur){ playing=true; target=y;
-  const done=()=>{ playing=false; target=null; railVis(); };
-  if(lenis) lenis.scrollTo(y,{duration:dur,easing:ease,force:true,onComplete:done});   // no lock: any new gesture takes over
-  else { scrollTo({top:y,behavior:'smooth'}); setTimeout(done,dur*1000); } }
-// the opening: inside the first part of the film one gesture plays it to "Take it apart" (or back to the start)
-function opening(dir,e){
-  if(reduce) return false;
-  const y=curY(), y0=stopY(0), y1=stopY(1), pre=Math.max(0,y0-innerHeight*.9);
-  if(y<pre-4||y>y1+4) return false;                       // outside the opening: normal scroll scrubs the film
-  if(dir>0 && y>=y1-4) return false;                      // at "Take it apart": scrolling on is the viewer's
-  if(dir<0 && y<=y0+4) return false;                      // before the film: normal page scroll
-  e&&e.cancelable&&e.preventDefault();
-  if(playing && Math.sign(target-y)===dir) return true;   // already on the way
-  if(dir>0) glide(y1,Math.max(1,(y1-y)/(y1-y0)*2.2)); else glide(y0,Math.max(.6,(y-y0)/(y1-y0)*1.2));
-  return true; }
-addEventListener('wheel',e=>{ const now=performance.now(), fresh=now-lastW>160; lastW=now;
-  if(playing&&!fresh&&Math.sign(e.deltaY)===Math.sign(target-curY())){ e.preventDefault(); e.stopPropagation(); return; }  // swallow the fling that started it
-  if(Math.abs(e.deltaY)<2) return;
-  if(opening(Math.sign(e.deltaY),e)) e.stopPropagation(); },{passive:false,capture:true});
-let ty=null; addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
-addEventListener('touchmove',e=>{ if(ty==null) return; const d=ty-e.touches[0].clientY; if(Math.abs(d)<12) return; if(opening(Math.sign(d),e)) ty=null; },{passive:false});
-addEventListener('touchend',()=>{ty=null;},{passive:true});
-addEventListener('keydown',e=>{ const d={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key]; if(d&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) opening(d,e); });
-if(rail) rail.addEventListener('click',e=>{ const b=e.target.closest('button[data-k]'); if(!b) return; const k=+b.dataset.k; glide(stopY(k),Math.min(2,Math.max(.6,Math.abs(stopY(k)-curY())/1600))); });
-addEventListener('scroll',railVis,{passive:true}); railVis(); railUpdate();
+const toFrame=p=>p<HOLD_A?p/HOLD_A*F_OPEN:(p<HOLD_B?F_OPEN:F_OPEN+(p-HOLD_B)/(1-HOLD_B)*(N-1-F_OPEN));
+const _update=update; update=function(p){ _update(toFrame(Math.max(0,Math.min(1,p)))/(N-1)); if(railF) railF.style.setProperty('--p',p.toFixed(4)); };
+function railVis(){ if(!rail) return; const y=curY(), t=absTop(story), a=t-innerHeight*.3, b=t+filmLen()+innerHeight*.12; rail.classList.toggle('on',y>=a&&y<b); }
+let rv=0; addEventListener('scroll',()=>{ if(!rv) rv=requestAnimationFrame(()=>{ rv=0; railVis(); }); },{passive:true}); railVis();
 
 // ---- cursor: ink dot + short thin three-colour ribbon (as on the other cases)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
@@ -536,27 +507,27 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
   const href=sec.dataset.href; if(!href) return;
   const L=()=>window.__lenis||null, curY=()=>L()?L().scroll:scrollY;
   const top=()=>sec.getBoundingClientRect().top+curY();
-  let p=0, last=0, fired=false, ty=null, anchoredAt=0, gliding=false;
+  let p=0, last=0, fired=false, ty=null, anchoredAt=0, gliding=false, lastEv=0, gestureAt=0;
   const set=v=>{ p=Math.max(0,Math.min(1,v)); sec.style.setProperty('--p',p); };
   const anchored=()=>Math.abs(curY()-top())<6;
   const go=()=>{ if(fired) return; fired=true; set(1); document.body.classList.add('npx-leaving'); setTimeout(()=>{ location.href=href; },420); };
   function anchor(){ gliding=true; const y=top(), done=()=>{ gliding=false; anchoredAt=performance.now(); };
-    if(L()) L().scrollTo(y,{duration:.8,lock:true,force:true,onComplete:done}); else { scrollTo({top:y,behavior:'smooth'}); setTimeout(done,800); } }
+    if(L()) L().scrollTo(y,{duration:.8,force:true,onComplete:done}); else { scrollTo({top:y,behavior:'smooth'}); setTimeout(done,800); } }
   // one downward gesture: returns true when the block handled it (anchoring or pulling)
   function down(d,e){
     if(fired) { e&&e.cancelable&&e.preventDefault(); return true; }
     const r=sec.getBoundingClientRect();
     if(gliding){ e&&e.cancelable&&e.preventDefault(); return true; }
     if(anchored()){ e&&e.cancelable&&e.preventDefault();
-      if(performance.now()-anchoredAt>450){ last=performance.now(); set(p+d/800); if(p>=1) go(); }   // the gesture that anchored the page doesn't count
+      if(gestureAt>anchoredAt){ last=performance.now(); set(p+d/800); if(p>=1) go(); }   // the gesture that anchored the page doesn't count
       return true; }
     if(r.top>0 && r.top<innerHeight*.8){ e&&e.cancelable&&e.preventDefault(); anchor(); return true; }   // coming into view: anchor on it
     return false;
   }
-  addEventListener('wheel',e=>{ if(e.defaultPrevented) return; /* the page's own scroll story already handled it */ if(e.deltaY>1){ if(down(e.deltaY,e)) e.stopPropagation(); } else if(e.deltaY<-1 && p>0 && !fired) set(0); },{passive:false,capture:true});
-  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+  addEventListener('wheel',e=>{ const n=performance.now(); if(n-lastEv>160) gestureAt=n; lastEv=n; if(e.defaultPrevented) return; /* the page's own scroll story already handled it */ if(e.deltaY>1){ if(down(e.deltaY,e)) e.stopPropagation(); } else if(e.deltaY<-1 && p>0 && !fired) set(0); },{passive:false,capture:true});
+  addEventListener('touchstart',e=>{ty=e.touches[0].clientY; gestureAt=performance.now();},{passive:true});
   addEventListener('touchmove',e=>{ if(ty==null||e.defaultPrevented) return; const y=e.touches[0].clientY, d=(ty-y)*1.4; ty=y; if(d>0) down(d,e); else if(p>0&&!fired) set(0); },{passive:false});
-  addEventListener('keydown',e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ if(down(140,e)) e.stopPropagation(); } },true);
+  addEventListener('keydown',e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)&&(gestureAt=performance.now())&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ if(down(140,e)) e.stopPropagation(); } },true);
   (function decay(){ if(p>0 && performance.now()-last>700 && !fired) set(p-.015); requestAnimationFrame(decay); })();
   addEventListener('pageshow',e=>{ if(e.persisted){ fired=false; set(0); document.body.classList.remove('npx-leaving'); } });
 })();

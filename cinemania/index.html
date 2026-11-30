@@ -445,6 +445,9 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
 @media (prefers-reduced-motion:reduce){.npx-title,.npx-go,body.npx-leaving main{transition:none}}
 
 /* NPX-END */
+
+/* Anna 30.11 (d): every screen whole — nothing of the top menu is cut */
+.row img{aspect-ratio:16/10!important;object-fit:contain!important;object-position:center top!important}
 </style>
 
 <script>document.documentElement.dataset.case='cinemania';document.documentElement.dataset.cat='uxui';</script>
@@ -472,7 +475,7 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
     <div class="circle" id="heroCircle"></div>
     <div class="browser" id="heroBrowser" data-cursor="Scroll">
       <div class="chrome"><i></i><i></i><i></i><span class="url">cinemania.demo</span></div>
-      <div class="vp" id="heroVp"><img decoding="async" id="homeLong" src="assets/home-long.webp" alt="Cinemania home page, scrolling from the hero banner down to the footer" width="960" height="2362"></div>
+      <div class="vp" id="heroVp"><img decoding="async" id="homeLong" src="assets/home-long.webp" alt="Cinemania home page, scrolling from the hero banner down to the footer" width="1440" height="3924"></div>
     </div>
   </div>
 </section>
@@ -573,7 +576,7 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
     <div class="end-grid">
       <a class="cta" href="https://www.figma.com/proto/tkvY35JZFGeGzspmEAc6id/?page-id=546%3A3236&node-id=571-6056&starting-point-node-id=571%3A6056" target="_blank" rel="noopener" data-cursor="Open"><span class="ball">↗</span>Open the prototype</a>
     </div>
-    <div class="foot label"><span>© 2026 Anna Stashko</span><a href="https://www.behance.net/annaannasta" target="_blank" rel="noopener">Behance ↗</a><a href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a href="../index.html#web">All web projects</a><a href="#hero">Back to top ↑</a></div>
+    <div class="foot label"><span>© 2026 Anna Stashko</span><a href="https://www.linkedin.com/in/anna-stashko-design/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a href="../index.html#web">All web projects</a><a href="#hero">Back to top ↑</a></div>
   </div>
 </section>
 </main>
@@ -682,6 +685,7 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
     const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=3200',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
     tl.to('.mega',{yPercent:-40,opacity:0,ease:'power2.in',duration:.22},0)
       .to('.hero-meta',{opacity:0,y:-30,duration:.15},0)
+      .to('#hero .crumb',{opacity:0,y:-30,duration:.15},0)
       .to('#stage',{y:()=>-( $('#stage').offsetTop - 70 ),ease:'power2.inOut',duration:.22},0)
       .to('#heroBrowser',{rotateX:0,scale:1,ease:'power2.inOut',duration:.22},0)
       .to('#heroCircle',{scale:1.5,xPercent:-30,ease:'power2.inOut',duration:.22},0)
@@ -733,27 +737,27 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
   const href=sec.dataset.href; if(!href) return;
   const L=()=>window.__lenis||null, curY=()=>L()?L().scroll:scrollY;
   const top=()=>sec.getBoundingClientRect().top+curY();
-  let p=0, last=0, fired=false, ty=null, anchoredAt=0, gliding=false;
+  let p=0, last=0, fired=false, ty=null, anchoredAt=0, gliding=false, lastEv=0, gestureAt=0;
   const set=v=>{ p=Math.max(0,Math.min(1,v)); sec.style.setProperty('--p',p); };
   const anchored=()=>Math.abs(curY()-top())<6;
   const go=()=>{ if(fired) return; fired=true; set(1); document.body.classList.add('npx-leaving'); setTimeout(()=>{ location.href=href; },420); };
   function anchor(){ gliding=true; const y=top(), done=()=>{ gliding=false; anchoredAt=performance.now(); };
-    if(L()) L().scrollTo(y,{duration:.8,lock:true,force:true,onComplete:done}); else { scrollTo({top:y,behavior:'smooth'}); setTimeout(done,800); } }
+    if(L()) L().scrollTo(y,{duration:.8,force:true,onComplete:done}); else { scrollTo({top:y,behavior:'smooth'}); setTimeout(done,800); } }
   // one downward gesture: returns true when the block handled it (anchoring or pulling)
   function down(d,e){
     if(fired) { e&&e.cancelable&&e.preventDefault(); return true; }
     const r=sec.getBoundingClientRect();
     if(gliding){ e&&e.cancelable&&e.preventDefault(); return true; }
     if(anchored()){ e&&e.cancelable&&e.preventDefault();
-      if(performance.now()-anchoredAt>450){ last=performance.now(); set(p+d/800); if(p>=1) go(); }   // the gesture that anchored the page doesn't count
+      if(gestureAt>anchoredAt){ last=performance.now(); set(p+d/800); if(p>=1) go(); }   // the gesture that anchored the page doesn't count
       return true; }
     if(r.top>0 && r.top<innerHeight*.8){ e&&e.cancelable&&e.preventDefault(); anchor(); return true; }   // coming into view: anchor on it
     return false;
   }
-  addEventListener('wheel',e=>{ if(e.defaultPrevented) return; /* the page's own scroll story already handled it */ if(e.deltaY>1){ if(down(e.deltaY,e)) e.stopPropagation(); } else if(e.deltaY<-1 && p>0 && !fired) set(0); },{passive:false,capture:true});
-  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+  addEventListener('wheel',e=>{ const n=performance.now(); if(n-lastEv>160) gestureAt=n; lastEv=n; if(e.defaultPrevented) return; /* the page's own scroll story already handled it */ if(e.deltaY>1){ if(down(e.deltaY,e)) e.stopPropagation(); } else if(e.deltaY<-1 && p>0 && !fired) set(0); },{passive:false,capture:true});
+  addEventListener('touchstart',e=>{ty=e.touches[0].clientY; gestureAt=performance.now();},{passive:true});
   addEventListener('touchmove',e=>{ if(ty==null||e.defaultPrevented) return; const y=e.touches[0].clientY, d=(ty-y)*1.4; ty=y; if(d>0) down(d,e); else if(p>0&&!fired) set(0); },{passive:false});
-  addEventListener('keydown',e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ if(down(140,e)) e.stopPropagation(); } },true);
+  addEventListener('keydown',e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)&&(gestureAt=performance.now())&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ if(down(140,e)) e.stopPropagation(); } },true);
   (function decay(){ if(p>0 && performance.now()-last>700 && !fired) set(p-.015); requestAnimationFrame(decay); })();
   addEventListener('pageshow',e=>{ if(e.persisted){ fired=false; set(0); document.body.classList.remove('npx-leaving'); } });
 })();

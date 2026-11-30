@@ -54,7 +54,7 @@ section,.sec{position:relative;z-index:1}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:12px;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:16px 24px;border-radius:var(--r);background:var(--ink);color:var(--paper);text-decoration:none;transition:background .2s,color .2s,gap .2s}
-.btn:hover{background:var(--yellow);color:var(--ink);gap:20px}
+.btn:hover{background:var(--blue);color:#fff;gap:20px}
 .link{display:inline-flex;gap:12px;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 0;border-bottom:1px solid currentColor;text-decoration:none;transition:gap .2s,border-width .2s}
 .link:hover{gap:20px;border-bottom-width:3px}
 
@@ -417,6 +417,10 @@ html.lock{overflow:hidden}
 /* project cards: every description holds two lines, so the meta lines below sit on one level */
 @media (min-width:901px){.pcard .pc-body p{min-height:2.9em}}
 @media (max-width:900px){.dnav ol{grid-template-columns:1fr;gap:0}.dnav li a,.dnav li .here{padding:18px 0!important}}
+
+/* Anna 30.11 (d): direction pages — no "Case →" link text on the cards, no project count */
+.pcard .go{display:none!important}
+.dbar .cnt{display:none!important}
 </style>
 <main>
 <svg id="lines" aria-hidden="true"></svg>
@@ -439,10 +443,10 @@ html.lock{overflow:hidden}
       </div>
       <ul class="facts">
         <li><span class="lab mute">2024 — now</span>BA, HfG Offenbach am Main</li>
-        <li><span class="lab mute">2023 — now</span>Freelance graphic designer: UI/UX, social media design, illustrations</li>
-        <li><span class="lab mute">2021 — 2024</span>Step Academy — graphic &amp; media design course</li>
+        <li><span class="lab mute">2023 — now</span>Freelance graphic designer</li>
+        <li><span class="lab mute">2021 — 2024</span>Step Academy graphic design</li>
         <li><span class="lab mute">2014 — 2024</span>Lyceum No. 8 T. G. Shevchenko</li>
-        <li><span class="lab mute">Languages</span>Ukrainian (native) · German B2–C1 · English B1 · Russian C1</li>
+        <li><span class="lab mute">Languages</span>Ukrainian (native) · German C1 · English B2 · Russian C2</li>
         <li><span class="lab mute">Based in</span>Offenbach am Main, Germany</li>
       </ul>
     </div>
@@ -450,7 +454,7 @@ html.lock{overflow:hidden}
 
   <section id="tools">
     <div class="toolrow"><div class="ttrack" id="ttrack"></div></div>
-    <h2 class="ttitle wrap">Tools I work with.</h2>
+    <h2 class="ttitle wrap">Tools I work with</h2>
   </section>
 
   <section class="wrap" id="work">
@@ -473,13 +477,12 @@ html.lock{overflow:hidden}
   <section class="wrap contact" id="contact" style="padding-top:clamp(80px,9vw,140px)">
     <img class="bigmark" src="assets/logo.svg" alt="">
     <span class="lab">[ 04 — contact ]</span>
-    <h2 class="disp" style="margin-top:24px">Let’s make<br>something.</h2>
+    <h2 class="disp" style="margin-top:24px">Let’s make<br>something</h2>
     <div class="grid">
       <div style="grid-column:1/span 7"><a class="mail" href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a class="btn" href="mailto:annastashko53@gmail.com">Write to me <span>→</span></a></div>
       <ul class="clist">
         <li><span class="lab mute">Phone</span>+49 176 56041576<span></span></li>
         <li><span class="lab mute">Based in</span>Offenbach am Main, Germany<span></span></li>
-        <li><span class="lab mute">Behance</span><a href="https://www.behance.net/annaannasta" target="_blank" rel="noopener">Industrial Design Portfolio</a><span>↗</span></li>
         <li><span class="lab mute">LinkedIn</span><a href="https://www.linkedin.com/in/anna-stashko-design/" target="_blank" rel="noopener">anna-stashko-design</a><span>↗</span></li>
         <li><span class="lab mute">Instagram</span><a href="https://www.instagram.com/stashko.designs/" target="_blank" rel="noopener">@stashko.designs</a><span>↗</span></li>
       </ul>
@@ -703,9 +706,13 @@ if(fine&&!reduce){
  let pts=[], mx=-100, my=-100, dx=-100, dy=-100, dpr=Math.min(2,devicePixelRatio||1);
  const size=()=>{cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);}; size(); addEventListener('resize',size);
  addEventListener('pointermove',e=>{ mx=e.clientX; my=e.clientY; dot.style.opacity=1;
-   const c=e.target.closest('[data-cat]'); const a=e.target.closest('a,button,input');
-   dot.className='cur-dot'+(c?' big '+c.dataset.cat:'');
-   lbl.textContent=c?'Open':''; dot.style.width=dot.style.height=(!c&&a)?'40px':''; });
+   look(e.target); });
+ // the dot takes the colour of what is under it — also while the page scrolls under a still pointer
+ const look=t=>{ if(!t||!t.closest) return; const c=t.closest('[data-cat]'), a=t.closest('a,button,input');
+   const cls='cur-dot'+(c?' big '+c.dataset.cat:''); if(dot.className!==cls) dot.className=cls;
+   lbl.textContent=c?'Open':''; dot.style.width=dot.style.height=(!c&&a)?'40px':''; };
+ let lq=0; const relook=()=>{ if(lq||mx<0) return; lq=requestAnimationFrame(()=>{ lq=0; look(document.elementFromPoint(mx,my)); }); };
+ addEventListener('scroll',relook,{passive:true}); if(window.__lenis) __lenis.on('scroll',relook);
  addEventListener('pointerleave',()=>{dot.style.opacity=0;});
  const cols=['#FFB500','#D6001C','#198CD9'];
  let raf=0; const kick=()=>{ if(!raf) raf=requestAnimationFrame(loop); }; addEventListener('pointermove',kick,{passive:true});
