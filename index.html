@@ -421,6 +421,13 @@ html.lock{overflow:hidden}
 /* Anna 30.11 (d): direction pages — no "Case →" link text on the cards, no project count */
 .pcard .go{display:none!important}
 .dbar .cnt{display:none!important}
+
+/* Anna 30.11 (e): the e-mail copies on click (Write to me opens the mail app) */
+.contact .mail{all:unset;cursor:pointer;font:800 clamp(24px,3vw,44px)/1.1 var(--disp);letter-spacing:-.03em;display:inline-flex;align-items:baseline;gap:16px;margin-bottom:28px;overflow-wrap:anywhere;user-select:text}
+.contact .mail:hover{text-decoration:underline;text-decoration-thickness:3px}
+.contact .mail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.contact .mail .copied{font-size:12px;letter-spacing:.08em;color:var(--blue);opacity:0;transition:opacity .25s}
+.contact .mail.ok .copied{opacity:1}
 </style>
 <main>
 <svg id="lines" aria-hidden="true"></svg>
@@ -468,7 +475,7 @@ html.lock{overflow:hidden}
       </a>
       <a class="dcard dc-product" id="dProduct" href="#product" data-go="product" data-cat="product">
         <span class="band fill"><span class="lab">Product</span></span><span class="dot"></span>
-        <div class="collage"><div class="polaroid p1"><img loading="lazy" decoding="async" src="assets/mixit-hands.webp" alt="Mixit handheld console in use"></div><div class="polaroid p2"><img loading="lazy" decoding="async" src="assets/plate.webp" alt="Hand-painted Aura plate"></div><div class="polaroid p3"><img loading="lazy" decoding="async" src="assets/soap.webp" alt="Surprise soap in hands"></div></div>
+        <div class="collage"><div class="polaroid p1"><img loading="lazy" decoding="async" src="assets/mixit-hands.webp" alt="Mixit handheld console in use"></div><div class="polaroid p2"><img loading="lazy" decoding="async" src="assets/aeris-orange.webp" alt="AERIS nesting module on a terracotta facade"></div><div class="polaroid p3"><img loading="lazy" decoding="async" src="assets/soap.webp" alt="Surprise soap in hands"></div></div>
         <div class="t"><h3 class="disp">Product<br>design</h3><p>Objects — from the first physical model to the photo of the finished piece.</p><ul><li>— Mixit, handheld game console</li><li>— AERIS, nesting module for facades</li><li>— Surprise soap</li><li>— Aura, porcelain tableware</li></ul><span class="link">View all projects <span>→</span></span></div>
       </a>
     </div>
@@ -479,7 +486,7 @@ html.lock{overflow:hidden}
     <span class="lab">[ 04 — contact ]</span>
     <h2 class="disp" style="margin-top:24px">Let’s make<br>something</h2>
     <div class="grid">
-      <div style="grid-column:1/span 7"><a class="mail" href="mailto:annastashko53@gmail.com">annastashko53@gmail.com</a><a class="btn" href="mailto:annastashko53@gmail.com">Write to me <span>→</span></a></div>
+      <div style="grid-column:1/span 7"><button class="mail" type="button" data-copy="annastashko53@gmail.com" title="Copy e-mail">annastashko53@gmail.com<span class="copied lab" aria-live="polite"></span></button><a class="btn" href="mailto:annastashko53@gmail.com">Write to me <span>→</span></a></div>
       <ul class="clist">
         <li><span class="lab mute">Phone</span>+49 176 56041576<span></span></li>
         <li><span class="lab mute">Based in</span>Offenbach am Main, Germany<span></span></li>
@@ -734,6 +741,11 @@ addEventListener('load',()=>{build();window.ScrollTrigger&&ScrollTrigger.refresh
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>build());
 show(location.hash.slice(1)||'home');
 })();
+
+// ---- e-mail: click copies it
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{ const v=b.dataset.copy, t=b.querySelector('.copied');
+  try{ await navigator.clipboard.writeText(v); }catch(_){ const r=document.createRange(); r.selectNodeContents(b.firstChild); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); try{document.execCommand('copy');}catch(e){} }
+  if(t) t.textContent='Copied'; b.classList.add('ok'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('ok'),1800); }));
 </script>
 </body>
 </html>

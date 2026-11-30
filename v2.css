@@ -57,3 +57,6 @@ main > .sec.wrap,main > .sec,.flow-pin.wrap,#board-sec.wrap,.npx.wrap,.gallery .
   .npx .npx-a{flex-wrap:wrap}
   .npx .npx-title{white-space:normal}
 }
+
+/* Anna 30.11 (e): Contact in the nav — blue line on hover */
+.menu a[href*="contact"]{--c:#198CD9!important}
