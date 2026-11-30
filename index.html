@@ -428,6 +428,9 @@ html.lock{overflow:hidden}
 .contact .mail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .contact .mail .copied{font-size:12px;letter-spacing:.08em;color:var(--blue);opacity:0;transition:opacity .25s}
 .contact .mail.ok .copied{opacity:1}
+
+/* tall cut-outs (the liner stand) fit inside the tile like the others */
+.media.cut img{position:absolute;left:14%;top:14%;width:72%!important;height:72%!important;object-fit:contain}
 </style>
 <main>
 <svg id="lines" aria-hidden="true"></svg>
@@ -597,7 +600,7 @@ const PROJ={
   {t:'Fluid Overlap',type:'UI kit',year:'2025',href:'fluid/index.html',short:'A standalone UI kit of soft, overlapping shapes.',cover:'fluid-cover.webp',kind:'photo',
    desc:'A UI system rooted in soft geometric abstraction and organic layering.',
    body:fig('search.webp','Search and filters built from the UI system','Components in use','search & filters')},
-  {t:'Energie THM website',type:'Website',year:'2026',wip:1,short:'A holistic look at sustainable energy, using the THM as an example.',cover:'thm-long.webp',kind:'shot',
+  {t:'Energie THM website',type:'Website',year:'2026',wip:1,short:'A holistic look at sustainable energy, using the THM as an example.',cover:'thm-wire.webp',kind:'cut',
    desc:'A holistic look at sustainable energy, using the THM as an example: users don’t just see how much energy is used or produced — they try it out themselves. “What if …?”',body:''}],
  product:[
   {t:'Mixit',type:'Object',sem:'Semester 4',year:'2026',short:'A handheld console with its own colour-mixing game.',cover:'mixit-hands.webp',kind:'photo',href:'mixit/index.html',
@@ -609,7 +612,7 @@ const PROJ={
   {t:'Surprise soap',type:'Object',sem:'Semester 2',year:'2025',short:'Two layers and a small stone hidden inside.',cover:'soap-cut.webp',kind:'cut',href:'soap/index.html',
    desc:'The soap has two layers: a transparent outer one and a colourful inner one. Inside hides a small stone that appears as the soap is used.',
    body:fig('soap.webp','Surprise soap with foam in hands','Final result','photo')},
-  {t:'Object for a prosthesis',type:'Object',sem:'Semester 5',year:'2026',wip:1,short:'A mobile drying stand for prosthesis liners.',cover:'liner-stand.webp',kind:'photo',
+  {t:'Object for a prosthesis',type:'Object',sem:'Semester 5',year:'2026',wip:1,short:'A mobile drying stand for prosthesis liners.',cover:'liner-stand.webp',kind:'cut',
    desc:'A mobile drying stand for prosthesis liners: it blows air through the liner from the inside to speed up drying, and folds three times into a small box to take along.',body:''}],
  d3:[
   {t:'Outdoor pavilion',meta:'Visualisation · AI scene',short:'From a simple 3D scene to a photoreal park view.',cover:'pavilion.webp',kind:'photo',
