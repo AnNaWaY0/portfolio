@@ -1,0 +1,59 @@
+/* =====================================================================
+   Portfolio v2 — the style of Anna's Figma frame «новий» (1038:3071) + her notes of 29.11
+   Scale at 1440:
+     page title 128–160 Black by context (lh .8, −6%) — set per page with --t
+     section title 48 Black (−5.5%) · label 12 Semi Bold caps (+8%)
+     body 17 Regular (lh 1.6, #3A3936)
+     next project: one row — label left, name 40 Semi Bold + 64 ball right; lights up on hover / while pulling
+     footer: the direction colour, one white line with the links
+     content column 1127 px, centred (nav, title, meta line stay on the 80 px margin)
+   The home page stays as it is (Anna: keep the big name and the old ending).
+   ===================================================================== */
+:root{--v2-col:1127px;--v2-side:max(var(--m,80px),calc((100% - var(--v2-col)) / 2));--t:128}
+
+/* ---------- page titles ---------- */
+h1.mega,#top h1{font-size:clamp(60px,calc(var(--t) / 14.4 * 1vw),calc(var(--t) * 1px))!important;line-height:.8!important;letter-spacing:-.06em!important}
+h1.k-word{--fs:var(--t)!important}
+#top h1{padding-bottom:.08em!important}
+.dhead h1.disp{font-size:clamp(60px,10.4vw,150px)!important;line-height:.82!important;letter-spacing:-.06em!important}
+@media (max-width:900px){h1.k-word{font-size:clamp(56px,17vw,96px)!important}#top h1,h1.mega{font-size:clamp(44px,12.5vw,96px)!important}}
+
+/* ---------- section titles: 48 ---------- */
+.shead h2,h2.big,.sec .h,h2.h,h2.k-h2,.sec-head h2,.story-head h2{font-size:clamp(32px,3.34vw,48px)!important;line-height:.95!important;letter-spacing:-.055em!important;white-space:normal!important}
+.shead{gap:20px!important;margin-bottom:clamp(28px,3vw,40px)!important}
+.k-head .k-lab{margin-bottom:20px!important}
+
+/* ---------- content column ---------- */
+main > .sec.wrap,main > .sec,.flow-pin.wrap,#board-sec.wrap,.npx.wrap,.gallery .sec-head,.gallery > .wrap{padding-left:var(--v2-side)!important;padding-right:var(--v2-side)!important}
+
+/* ---------- body text ---------- */
+.txt,.k-txt,.shead p,#top .intro .lead{font-size:17px!important;line-height:1.6!important;color:var(--soft,#3A3936)!important;font-weight:400!important}
+#top .intro .lead{max-width:62ch}
+
+/* ---------- next project: one row that lights up ---------- */
+.npx{padding-block:clamp(72px,8vw,120px) clamp(80px,9vw,140px)!important;position:relative;transition:background .3s}
+.npx::before{content:"";position:absolute;inset:0;background:var(--npc,#151515);opacity:calc(var(--p,0) * .12);pointer-events:none;transition:opacity .2s}
+.npx .npx-a{display:flex!important;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;position:relative}
+.npx .npx-head{display:block!important;margin:0!important;padding:0!important;border:0!important}
+.npx .npx-head span:not(:first-child){display:none!important}
+.npx .npx-head span:first-child{font:600 12px/1.3 "Inter",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.npx .npx-row{display:flex!important;align-items:center;gap:32px;margin:0!important;grid-template-columns:none!important}
+.npx .npx-title{font:600 clamp(28px,2.8vw,40px)/.9 "Inter",system-ui,sans-serif!important;letter-spacing:-.055em!important;margin:0!important;grid-column:auto!important;white-space:nowrap;background:linear-gradient(var(--npc,#151515),var(--npc,#151515)) 0 100%/max(calc(var(--p,0) * 100%),var(--hov,0%)) 4px no-repeat;padding-bottom:8px;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.npx .npx-desc{display:none!important}
+.npx .npx-go{width:64px!important;height:64px!important;flex:none;border-radius:50%!important;background:var(--ink,#151515)!important;color:var(--npc,#FFB500)!important;display:grid!important;place-items:center;font:400 24px/1 "Inter"!important;grid-column:auto!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.npx .npx-a:hover .npx-title{--hov:100%}
+.npx .npx-a:hover .npx-go{transform:translateX(6px) scale(1.12);background:var(--npc,#151515)!important;color:var(--ink,#151515)!important}
+.npx .npx-pull{margin-top:28px!important}
+.npx .npx-bar{height:3px!important;background:rgba(21,21,21,.12)!important;border-radius:2px}
+.npx .npx-bar i{background:var(--npc,#151515)!important}
+.npx .npx-hint{display:none!important}
+
+/* ---------- footer: colour band with one line of links ---------- */
+.end{padding-block:80px 120px!important}
+.end .marq,.end .end-grid,.end .cta{display:none!important}
+.end .foot{margin-top:0!important;border-top:1px solid #fff!important;padding-top:22px!important}
+
+@media (max-width:900px){
+  .npx .npx-a{flex-wrap:wrap}
+  .npx .npx-title{white-space:normal}
+}
