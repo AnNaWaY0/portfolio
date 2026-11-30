@@ -423,7 +423,7 @@ html.lock{overflow:hidden}
 .dbar .cnt{display:none!important}
 
 /* Anna 30.11 (e): the e-mail copies on click (Write to me opens the mail app) */
-.contact .mail{all:unset;cursor:pointer;font:800 clamp(24px,3vw,44px)/1.1 var(--disp);letter-spacing:-.03em;display:inline-flex;align-items:baseline;gap:16px;margin-bottom:28px;overflow-wrap:anywhere;user-select:text}
+.contact .mail{all:unset;cursor:pointer;font:800 clamp(24px,3vw,44px)/1.1 var(--disp);letter-spacing:-.03em;display:flex;width:fit-content;align-items:baseline;gap:16px;margin-bottom:28px;overflow-wrap:anywhere;user-select:text}
 .contact .mail:hover{text-decoration:underline;text-decoration-thickness:3px}
 .contact .mail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .contact .mail .copied{font-size:12px;letter-spacing:.08em;color:var(--blue);opacity:0;transition:opacity .25s}
@@ -597,8 +597,8 @@ const PROJ={
   {t:'Fluid Overlap',type:'UI kit',year:'2025',href:'fluid/index.html',short:'A standalone UI kit of soft, overlapping shapes.',cover:'fluid-cover.webp',kind:'photo',
    desc:'A UI system rooted in soft geometric abstraction and organic layering.',
    body:fig('search.webp','Search and filters built from the UI system','Components in use','search & filters')},
-  {t:'Energie THM website',type:'Website',year:'2026',wip:1,short:'[ add a one-line description ]',cover:null,
-   desc:'[ Project in progress — add description and images ]',body:''}],
+  {t:'Energie THM website',type:'Website',year:'2026',wip:1,short:'A holistic look at sustainable energy, using the THM as an example.',cover:'thm-long.webp',kind:'shot',
+   desc:'A holistic look at sustainable energy, using the THM as an example: users don’t just see how much energy is used or produced — they try it out themselves. “What if …?”',body:''}],
  product:[
   {t:'Mixit',type:'Object',sem:'Semester 4',year:'2026',short:'A handheld console with its own colour-mixing game.',cover:'mixit-hands.webp',kind:'photo',href:'mixit/index.html',
    desc:'A handheld console and the arcade game that runs on it.',body:''},
@@ -609,8 +609,8 @@ const PROJ={
   {t:'Surprise soap',type:'Object',sem:'Semester 2',year:'2025',short:'Two layers and a small stone hidden inside.',cover:'soap-cut.webp',kind:'cut',href:'soap/index.html',
    desc:'The soap has two layers: a transparent outer one and a colourful inner one. Inside hides a small stone that appears as the soap is used.',
    body:fig('soap.webp','Surprise soap with foam in hands','Final result','photo')},
-  {t:'Object for a prosthesis',type:'Object',sem:'Semester 5',year:'2026',wip:1,short:'[ add a one-line description ]',cover:null,
-   desc:'[ Project in progress — add description and images ]',body:''}],
+  {t:'Object for a prosthesis',type:'Object',sem:'Semester 5',year:'2026',wip:1,short:'A mobile drying stand for prosthesis liners.',cover:'liner-stand.webp',kind:'photo',
+   desc:'A mobile drying stand for prosthesis liners: it blows air through the liner from the inside to speed up drying, and folds three times into a small box to take along.',body:''}],
  d3:[
   {t:'Outdoor pavilion',meta:'Visualisation · AI scene',short:'From a simple 3D scene to a photoreal park view.',cover:'pavilion.webp',kind:'photo',
    desc:'A simple 3D scene turned into a photoreal view of how the pavilion would look in a real park. Drag to compare the raw render with the final image.',
