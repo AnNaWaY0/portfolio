@@ -313,8 +313,6 @@ html.lock{overflow:hidden}
   #v-product .dband{width:24px}#v-product .dintro,#v-product > .wrap,#v-product .dnav{padding-left:calc(24px + var(--m))}
   .pgrid2{grid-template-columns:1fr 1fr;row-gap:40px}
   .dnav li a,.dnav li .here{grid-template-columns:40px 1fr auto}
-  #lines{display:none}
-  .mband{display:block}
   .contact .bigmark{width:50vw;top:auto;bottom:120px}
 }
 @media (max-width:600px){.drawer .pgrid{grid-template-columns:1fr}.pgrid2{grid-template-columns:1fr}}
@@ -365,6 +363,35 @@ html.lock{overflow:hidden}
 .pcard:hover .go{opacity:1}.pcard:hover .go i{transform:translateX(5px)}
 @media (max-width:1100px){.pgrid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:600px){.pgrid2{grid-template-columns:1fr!important}.media{aspect-ratio:1/1}}
+
+/* ===== phone polish (Anna 16.12): calmer type on cards, no orphan words, one type scale ===== */
+@media (max-width:900px){
+  .dcard h3{font-size:44px!important;line-height:.94!important;letter-spacing:-.045em}
+  .dcard p{font-size:15px;line-height:1.5;max-width:none}
+  .dcard ul{display:flex;flex-direction:column;gap:6px}
+  .dcard li{font-size:11px;line-height:1.4;letter-spacing:.06em;padding-left:16px;text-indent:-16px}
+  .dcard .t{padding:24px 22px 28px!important;gap:16px!important}
+  .dcard .t .link{margin-top:4px}
+  .dc-web .band{height:140px}.dc-web .t h3{padding:36px 0 18px!important}
+  .dc-web .browser{height:220px;margin-left:22px}
+  .dc-product{padding-left:24px!important}.dc-product .band{width:24px!important}
+  .dc-product .band .lab{display:none}
+  .dcard .collage{height:280px;margin:0 12px 24px}
+  .dhead h1{font-size:clamp(44px,12.5vw,96px)!important;line-height:.92}
+  .pcard h3{font-size:20px;margin:14px 0 4px}
+  .pcard p{font-size:15px;line-height:1.45}
+  .pc-meta{margin-top:12px}
+  .pcard .tile{height:64vw!important}
+  .sechead h2{font-size:44px}
+  .about .txt h3{font-size:20px;line-height:1.25}
+  .about .txt p{font-size:15px;line-height:1.55}
+  .contact h2.disp{font-size:48px}
+  .contact .mail{font-size:22px}
+  .contact .grid{grid-template-columns:1fr!important;row-gap:32px}.contact .grid > *{grid-column:1/-1!important}
+  .clist,.facts{justify-self:stretch!important;width:100%}
+  .clist li{grid-template-columns:96px 1fr auto;font-size:15px}
+  .contact .bigmark{opacity:.5}
+}
 </style>
 </head>
 <body>
@@ -411,7 +438,17 @@ html.lock{overflow:hidden}
 #tools .icon3d::after{display:none!important}
 #tools .icon3d img{width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important;box-shadow:none!important;border-radius:0!important}
 #tools .ttitle{padding-inline:max(var(--m),env(safe-area-inset-left,0px))}
-@media (max-width:900px){#tools .ttrack{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px!important}#tools .icon3d{width:60px!important;height:60px!important}#tools .tool h4{font-size:16px!important}}
+/* mobile: all tools in one line, slowly running */
+@media (max-width:900px){
+  #tools .toolrow{overflow:hidden!important;padding-inline:0!important;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)!important;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)!important}
+  #tools .ttrack{display:flex!important;width:max-content!important;gap:0!important;padding:0!important;animation:mq 26s linear infinite!important}
+  #tools .tool{margin-right:44px;flex:none}
+  #tools .ttrack > [aria-hidden="true"]{display:flex!important}
+  #tools .toolrow.off .ttrack{animation-play-state:paused!important}
+  #tools .icon3d{width:56px!important;height:56px!important}
+  #tools .tool h4{font-size:15px!important}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){#tools .ttrack{animation:none!important}}
 /* Product card: the red band carries no second "Product" label */
 .dc-product .band .lab{display:none!important}
 /* project cards: every description holds two lines, so the meta lines below sit on one level */
@@ -564,20 +601,19 @@ const docTop=el=>el.getBoundingClientRect().top+scrollY;
 let lineTriggers=[];
 function build(){
  lineTriggers.forEach(t=>t.kill()); lineTriggers=[];
- if(html.dataset.page!=='home'){svg.innerHTML='';return;}
- if(innerWidth<=900){ svg.innerHTML=''; $$('.dcard,#v-home .footer').forEach(c=>{ if(reduce||!window.ScrollTrigger){c.classList.add('lit');return;} lineTriggers.push(ScrollTrigger.create({trigger:c,start:'top 70%',onEnter:()=>c.classList.add('lit'),onLeaveBack:()=>c.classList.remove('lit')})); }); return; }
+ if(html.dataset.page!=='home'){svg.innerHTML='';svg.style.height='0px';svg.removeAttribute('height');return;}
  const H=$('main').scrollHeight, w=innerWidth; svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${w} ${H}`); svg.style.height=H+'px';
  const nm=$('#name').getBoundingClientRect(); const yH=nm.top+scrollY+nm.height*.79;
- const m=parseFloat(getComputedStyle($('#work')).paddingRight)||80, XR=w-m/2, XL=m/2;
+ const mob=w<=900, Wd=mob?7:W, k=mob?.36:1; const m=parseFloat(getComputedStyle($('#work')).paddingRight)||80, XR=w-(mob?12:m/2), XL=mob?12:m/2;
  const tt=box($('#tools .ttitle')); const yA=Math.round((tt.y+tt.h+box($('#work')).y)/2);
  const web=box($('#dWeb')), pr=box($('#dProduct')), fl=box($('.flogo img'));
- const gap=pr.y-(web.y+web.h), g2=Math.min(48,gap/2);
- const head=[[-80,yH],[XR,yH],[XR,yA],[XL,yA]], hr=[110,110,110];
+ const gap=pr.y-(web.y+web.h), g2=Math.min(mob?24:48,gap/2);
+ const head=[[-80,yH],[XR,yH],[XR,yA],[XL,yA]], hr=[110*k,110*k,110*k];
  const defs=[
-  ['yellow','#dWeb',W,[...head,[XL,web.y-g2],[web.x+web.w*.15,web.y-g2],[web.x+web.w*.15,web.y+24]],[...hr,40,40],'top 82%'],
-  ['red','#dProduct',0,[...head,[XL,pr.y-g2],[pr.x+44,pr.y-g2],[pr.x+44,pr.y+24]],[...hr,36,36],'top 82%'],
-  ['blue','#v-home .footer',-W,[...head,[XL,fl.y+fl.h/2],[fl.x-14,fl.y+fl.h/2]],[...hr,60],String(Math.max(0,Math.round(fl.y+fl.h-innerHeight*.96)))]];
- svg.innerHTML=defs.map(([c,sel,d,pts,rad,end])=>`<path data-c="${c}" data-card="${sel}" data-end="${end}" data-first="${XR+80}" stroke="var(--${c})" d="${route(pts,d,rad)}"/>`).join('');
+  ['yellow','#dWeb',Wd,[...head,[XL,web.y-g2],[web.x+web.w*.15,web.y-g2],[web.x+web.w*.15,web.y+24]],[...hr,40*k,40*k],'top 82%'],
+  ['red','#dProduct',0,[...head,[XL,pr.y-g2],[pr.x+(mob?12:44),pr.y-g2],[pr.x+(mob?12:44),pr.y+24]],[...hr,36*k,36*k],'top 82%'],
+  ['blue','#v-home .footer',-Wd,[...head,[XL,fl.y+fl.h/2],[fl.x-14,fl.y+fl.h/2]],[...hr,60*k],String(Math.max(0,Math.round(fl.y+fl.h-innerHeight*.96)))]];
+ svg.innerHTML=defs.map(([c,sel,d,pts,rad,end])=>`<path data-c="${c}" data-card="${sel}" data-end="${end}" data-first="${XR+80}" stroke="var(--${c})" style="stroke-width:${Wd}px" d="${route(pts,d,rad)}"/>`).join('');
  $$('#lines path').forEach(p=>{
    const L=p.getTotalLength(); p.style.strokeDasharray=L; const card=$(p.dataset.card);
    if(reduce||!window.ScrollTrigger){ p.style.strokeDashoffset=0; card.classList.add('lit'); return; }
@@ -750,5 +786,6 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{ await navigator.clipboard.writeText(v); }catch(_){ const r=document.createRange(); r.selectNodeContents(b.firstChild); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); try{document.execCommand('copy');}catch(e){} }
   if(t) t.textContent='Copied'; b.classList.add('ok'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('ok'),1800); }));
 </script>
+<script src="m.js"></script>
 </body>
 </html>

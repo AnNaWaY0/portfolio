@@ -60,3 +60,45 @@ main > .sec.wrap,main > .sec,.flow-pin.wrap,#board-sec.wrap,.npx.wrap,.gallery .
 
 /* Anna 30.11 (e): Contact in the nav — blue line on hover */
 .menu a[href*="contact"]{--c:#198CD9!important}
+
+/* ---------- mobile menu (≤900px): Menu button + full-screen sheet ---------- */
+.mbtn{display:none}
+@media (max-width:900px){
+  .nav{z-index:80}
+  .mbtn{all:unset;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:600 12px/1 "Inter",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:inherit;padding:12px 0 12px 16px;min-height:20px;-webkit-tap-highlight-color:transparent}
+  .mbtn i{position:relative;width:18px;height:8px;display:block}
+  .mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s cubic-bezier(.7,0,.2,1)}
+  .mbtn i::before{top:0}.mbtn i::after{top:6px}
+  .m-open .mbtn i::before{top:3px;transform:rotate(45deg)}.m-open .mbtn i::after{top:3px;transform:rotate(-45deg)}
+  html .nav .menu{display:flex!important;position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:-1;flex-direction:column;justify-content:flex-start;gap:0;
+    padding:calc(96px + env(safe-area-inset-top,0px)) max(var(--m),20px) calc(32px + env(safe-area-inset-bottom,0px));background:var(--paper,#FAFAF7);color:var(--ink,#151515);
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+  .m-open .nav .menu{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+  html .nav .menu a{display:block;padding:18px 0 14px;font:700 clamp(36px,11vw,52px)/1 "Inter",sans-serif;letter-spacing:-.04em;text-transform:none;color:inherit;border-top:1px solid rgba(21,21,21,.14);
+    opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  html .nav .menu a::after{left:0;right:auto;width:48px;bottom:auto;top:-1px;height:4px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  html .nav .menu a.on::after,html .nav .menu a:active::after{width:100%}
+  .m-open .nav .menu a{opacity:1;transform:none}
+  .m-open .nav .menu a:nth-child(1){transition-delay:.18s}.m-open .nav .menu a:nth-child(2){transition-delay:.24s}
+  .m-open .nav .menu a:nth-child(3){transition-delay:.30s}.m-open .nav .menu a:nth-child(4){transition-delay:.36s}
+  .menu .m-status{margin-top:auto;display:flex;align-items:center;gap:10px;font:600 12px/1 "Inter",sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:0;transition:opacity .4s .4s}
+  .m-open .menu .m-status{opacity:1}
+  .menu .m-status i{width:8px;height:8px;border-radius:50%;background:#2BB24C}
+  .m-open,.m-open body{overflow:hidden}
+}
+
+/* ===== phone: case heroes share one scale; meta is ONE small line along the rule (swipe if longer) ===== */
+@media (max-width:900px){
+  h1.k-word{font-size:clamp(44px,12.5vw,96px)!important}
+  .hero-meta,#top .meta,#hero .meta,.k-meta{display:flex!important;flex-wrap:nowrap!important;align-items:center;column-gap:10px!important;row-gap:0!important;grid-template-columns:none!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none}
+  .hero-meta.ovf,#top .meta.ovf,#hero .meta.ovf,.k-meta.ovf{flex-wrap:wrap!important;row-gap:6px!important;overflow:visible}
+  .hero-meta::-webkit-scrollbar,#top .meta::-webkit-scrollbar,#hero .meta::-webkit-scrollbar,.k-meta::-webkit-scrollbar{display:none}
+  .hero-meta > *,#top .meta > *,#hero .meta > *,.k-meta > *{flex:none;grid-column:auto!important;justify-self:auto!important;margin:0!important;font-size:10px!important;line-height:1.3!important;letter-spacing:.05em!important;white-space:nowrap}
+  .hero-meta > :last-child,#top .meta > :last-child,#hero .meta > :last-child,.k-meta > :last-child{display:inline-flex!important;align-items:center;gap:8px}
+}
+@media (max-width:900px){
+  .crumb,.k-crumb{display:flex!important;align-items:center;gap:4px;width:100%;flex-wrap:nowrap;white-space:nowrap;font-size:10px!important;letter-spacing:.05em!important}
+  .m-hint{margin-left:auto!important;display:inline-flex!important;align-items:center;gap:8px;font-size:10px!important;letter-spacing:.05em!important;white-space:nowrap}
+  .hero-meta > *,#top .meta > *,#hero .meta > *{letter-spacing:.03em!important}
+}
+@media (max-width:900px){.end .foot{grid-template-columns:1fr!important;row-gap:14px!important}.end .foot > *{grid-column:1/-1!important;justify-self:start!important}.foot a,.foot span{white-space:nowrap}}

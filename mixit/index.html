@@ -5,7 +5,10 @@
 <link rel="preload" href="assets/f/f001.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/f/lo.webp" as="image">
 <link rel="preload" href="../vendor/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* phone: the object tells its own story — no text panels over the render (layer names are in the frames) */
+@media (max-width:900px){.story .steps,.story .shade{display:none!important}}
+</style>
 <style>
 /* Anna Stashko — case page in the portfolio system: paper, Inter only, 12-col grid, corners 0–4px.
    Product design = red (nav, next project, footer). The case's own accent is the orange of the game card. */
@@ -280,6 +283,16 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
 .game .in{opacity:1!important;transform:none!important}
 @media (max-width:1100px){.game .gm-grid{grid-template-columns:1fr}.game .gm-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:0}}
 @media (max-width:600px){.game .gm-ctrl{flex-direction:column;align-items:flex-start}.game .gm-steps{gap:14px}.game .gm-steps h3{font-size:18px}.game .gm-steps p{font-size:14px}}
+
+/* phone: each game step as a row — screen on the left, its text on the right */
+@media (max-width:600px){
+  .game .gm-steps{grid-template-columns:1fr!important;gap:20px!important}
+  .game .gm-steps li{display:grid;grid-template-columns:96px 1fr;column-gap:18px;align-items:center}
+  .game .gm-steps figure{margin:0;grid-row:1/span 3}
+  .game .gm-steps .n{align-self:end}
+  .game .gm-steps h3{margin:6px 0 4px;font-size:18px}
+  .game .gm-steps p{align-self:start}
+}
 </style>
 <main>
 <!-- HERO -->
@@ -419,9 +432,13 @@ function fit(){ const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(c
 function draw(i){ const f=frameFor(i); if(!f) return; const im=f.im, W=cv.width, H=cv.height, dpr=W/(cv.clientWidth||innerWidth), P=40*dpr, VW=W-2*P, VH=H-2*P;
   const sx=f.sw?f.sx:0, sy=f.sw?f.sy:0, sw=f.sw||im.naturalWidth||1440, sh=f.sh||im.naturalHeight||810;
   let s, x, y;
-  if(isPhone()){ s=VW/sw*1.45; x=P+(VW-sw*s)/2; y=P+VH-sh*s-VH*.06; }
+  if(isPhone()){ s=VW/sw; x=P+(VW-sw*s)/2; y=P+(VH-sh*s)/2; }
   else { const top=76*dpr, room=VH-top-28*dpr; s=Math.min(VW/sw,room/sh); x=P+(VW-sw*s)/2; y=P+top+(room-sh*s)/2; }
-  const w=sw*s, h=sh*s, e=Math.max(1,Math.round(sw/480)), k=e*2;     // sample a thin strip just inside each edge
+  const w=sw*s, h=sh*s, e=Math.max(1,Math.round(sw/480)), k=e*2;
+  if(isPhone()){ // phone: page colour around the frame, soft fade at its top and bottom (no stretched edges)
+    ctx.fillStyle='#111111'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);
+    const f=Math.min(h*.22,90*dpr); for(const [a,b] of [[y,y+f],[y+h,y+h-f]]){ const g=ctx.createLinearGradient(0,a,0,b); g.addColorStop(0,'rgba(17,17,17,1)'); g.addColorStop(1,'rgba(17,17,17,0)'); ctx.fillStyle=g; ctx.fillRect(0,Math.min(a,b)-1,W,f+2); }
+    return; }     // sample a thin strip just inside each edge
   const X=Math.floor(x), Y=Math.floor(y), R=Math.ceil(x+w), B=Math.ceil(y+h);
   if(Y>0) ctx.drawImage(im,sx,sy+e,sw,k,x,0,w,Y+1);                       // top
   if(B<H) ctx.drawImage(im,sx,sy+sh-e-k,sw,k,x,B-1,w,H-B+1);              // bottom
@@ -562,4 +579,5 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
 })();
 </script>
 
+<script src="../m.js"></script>
 </body></html>

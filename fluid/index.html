@@ -4,7 +4,29 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../vendor/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/fonts/jura-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Jura";src:url(../vendor/fonts/jura-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2199}@font-face{font-family:"Jura";src:url(../vendor/fonts/jura-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}</style>
+<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Jura";src:url(../vendor/fonts/jura-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2199}@font-face{font-family:"Jura";src:url(../vendor/fonts/jura-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+/* ===== mobile board (<900px): one column, row names above components, Light / On dark switch ===== */
+.fl-mode{display:none}
+@media (max-width:899px){
+  .swipe{display:none!important}
+  .fl-mode{position:sticky;top:76px;z-index:45;display:flex;width:fit-content;margin:40px 0 0;padding:4px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--ink)}
+  .fl-mode button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;font:600 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent}
+  .fl-mode button.on{background:var(--ink);color:var(--paper)}
+  .fl-mode{transition:opacity .3s}.fl-mode.gone{opacity:0;pointer-events:none}
+  .stage{overflow:hidden!important;margin:28px calc(-1 * var(--m)) 48px!important;padding:32px var(--m) 40px;transition:background .45s}
+  .stage.dark{background:#000}
+  .board.mob{width:420px}
+  .board.mob .dz,.board.mob .circle{display:none}
+  .board.mob .colhead{display:none}
+  .board.mob .row-line{width:420px}
+  .board.mob .rname{max-width:420px;transition:color .45s}
+  .board.mob .it.dk{visibility:hidden;pointer-events:none}
+  .board.mob.dark .it.dk{visibility:visible;pointer-events:auto}
+  .board.mob.dark .it.fo:not(.dk){visibility:hidden;pointer-events:none}
+  .board.mob.dark .rname{color:#F1F0EC}
+  .board.mob.dark .row-line{background:rgba(255,255,255,.2)}
+}
+</style>
 <style>
 /* Anna Stashko — case page in the portfolio system (paper, Inter, web yellow frame).
    Inside the board everything is Fluid Overlap: black / white, maximum radii, bold lines, the big circle.
@@ -333,6 +355,7 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
 </section>
 
 <section class="wrap" id="board-sec">
+  <div class="fl-mode" role="group" aria-label="Theme"><button type="button" class="on" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">On dark</button></div>
   <div class="stage" id="stage"><div class="scaler" id="scaler">
   <div class="board" id="board" aria-label="Fluid Overlap components — every element is interactive">
     <span class="dz" aria-hidden="true"></span>
@@ -417,8 +440,28 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // scale the 1280 board to the column
 const stage=$('#stage'), board=$('#board');
 const scaler=$('#scaler');
-const fit=()=>{ const w=stage.clientWidth; const s=Math.min(1, Math.max(w/1280, w<900?0.62:0)); board.style.transform=`scale(${s})`; scaler.style.width=(1280*s)+'px'; scaler.style.height=(2594*s)+'px'; if(s*1280>w+2) stage.scrollLeft=0; };
+// phone: one column — names above each row, components below; dark versions behind a Light / On dark switch
+const ROWS=$$('#board .row-line').map(e=>parseFloat(e.style.getPropertyValue('--y'))), GAP=40;
+const rowOf=y=>{ let r=0; ROWS.forEach((t,i)=>{ if(y>=t-1) r=i; }); return r; };
+let mob=null;
+const layout=()=>{ const m=innerWidth<900; if(m===mob) return; mob=m;
+  $$('#board > [style]').forEach(e=>{
+    if(e.dataset.ox===undefined){ e.dataset.ox=e.style.getPropertyValue('--x'); e.dataset.oy=e.style.getPropertyValue('--y'); }
+    const x=parseFloat(e.dataset.ox), y=parseFloat(e.dataset.oy), nm=e.matches('.rname,.row-line');
+    if(!m){ if(!isNaN(x)) e.style.setProperty('--x',e.dataset.ox); if(!isNaN(y)) e.style.setProperty('--y',e.dataset.oy); return; }
+    if(!isNaN(y)) e.style.setProperty('--y',(y+GAP*rowOf(y)+(nm?0:GAP))+'px');
+    if(!isNaN(x)) e.style.setProperty('--x',(x>=750?x-790:x-326)+'px');
+  });
+  board.classList.toggle('mob',m); };
+const fit=()=>{ layout();
+  if(mob){ const w=stage.clientWidth-2*(parseFloat(getComputedStyle(stage).paddingLeft)||0), s=w/420, H=2594+GAP*ROWS.length;
+    board.style.transform=`scale(${s})`; scaler.style.width=w+'px'; scaler.style.height=(H*s)+'px'; board.style.height=H+'px'; return; }
+  board.style.height=''; const w=stage.clientWidth; const s=Math.min(1, Math.max(w/1280, 0)); board.style.transform=`scale(${s})`; scaler.style.width=(1280*s)+'px'; scaler.style.height=(2594*s)+'px'; };
 fit(); addEventListener('resize',fit);
+$$('.fl-mode button').forEach(b=>b.addEventListener('click',()=>{ const d=b.dataset.mode==='dark';
+  $$('.fl-mode button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
+  board.classList.toggle('dark',d); stage.classList.toggle('dark',d); }));
+if('IntersectionObserver' in window){ const fm=$('.fl-mode'); new IntersectionObserver(([e])=>fm.classList.toggle('gone',!e.isIntersecting),{rootMargin:'-150px 0px 0px 0px'}).observe(stage); }
 
 
 // components arrive row by row (left to right), then each gives one light tap — a hint that they can be clicked
@@ -554,4 +597,5 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
 
 </script>
 
+<script src="../m.js"></script>
 </body></html>

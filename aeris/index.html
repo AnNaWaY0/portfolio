@@ -3,7 +3,36 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../vendor/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>@font-face{font-family:"Inter";src:url(../vendor/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* ===== phone (Anna 16.12/2): photos in one row, chart in one row, short lists ===== */
+.tchart-m{display:none}
+@media (max-width:900px){
+  .scale .tchart{display:none!important}
+  .tchart-m{display:block;margin-top:4px}
+  .tm-leg{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .tm-leg li{border-top:3px solid #5B7C99;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+  .tm-leg li.lr{border-color:#D6001C}.tm-leg li.lh{border-image:repeating-linear-gradient(45deg,#D6001C 0 4px,#F2A6AE 4px 7px) 3}
+  .tm-leg b{font:900 15px/1 "Inter",sans-serif;font-variation-settings:"opsz" 32;letter-spacing:-.03em;color:#5B7C99;white-space:nowrap}
+  .tm-leg .lr b,.tm-leg .lh b{color:#D6001C}
+  .tm-leg span{font-size:11px;line-height:1.35;color:var(--soft)}
+  .tm-bar{position:relative;height:18px;background:#E3E1DC;border-radius:2px;overflow:hidden}
+  .tm-bar i{position:absolute;top:0;bottom:0}
+  .tm-bar .b{left:20%;width:20%;background:#5B7C99}.tm-bar .r{left:52.5%;width:22.5%;background:#D6001C}
+  .tm-bar .h{left:75%;width:25%;background:repeating-linear-gradient(45deg,#D6001C 0 5px,#F2A6AE 5px 8px)}
+  .tm-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--mute)}
+  .tcap{font-size:10px}
+  /* hero photos: one row of three, edge to edge */
+  .stage{margin:24px calc(-1 * var(--m)) 0!important;padding:16px 10px 40px!important}
+  .tri{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+  .stage .circle{width:80vw!important}
+  /* parts of the section: two columns */
+  #process .bars span{font-size:10px!important;letter-spacing:.03em!important;white-space:nowrap}
+  .proc figure p,.exh figcaption{font-size:13px}
+  #problem .cols2 h4{font-size:17px}
+  #problem .cols2 p{font-size:15px;line-height:1.55}
+  #problem{padding-bottom:24px}
+}
+</style>
 <style>
 /* AERIS — case 04, scroll story. Portfolio system: paper, Inter only, 12-col grid, radii 0–4, product red. */
 :root{
@@ -261,7 +290,11 @@ body.npx-leaving main{opacity:0;transform:translateY(-40px);transition:opacity .
 <line x1="846.0" y1="128" x2="846.0" y2="178" stroke="#D6001C" stroke-width="2"/>
 <text x="858.0" y="200" font-family="Inter" font-size="36" font-weight="900" fill="#D6001C" letter-spacing="-1.4">45–50 °C</text>
 <text x="858.0" y="228" font-family="Inter" font-size="15" fill="#3A3936">A city facade in summer.</text>
-</svg><p class="tcap lab">AERIS keeps the nest out of the red</p></div>
+</svg><div class="tchart-m" role="img" aria-label="Temperature: eggs develop at 34–38 °C; hours above 40.5 °C kill the embryo; a city facade reaches 45–50 °C in summer">
+  <ul class="tm-leg"><li class="lb"><b>34–38 °C</b><span>Eggs develop — normal incubation.</span></li><li class="lr"><b>40.5 °C</b><span>Hours above it kill the embryo.</span></li><li class="lh"><b>45–50 °C</b><span>A city facade in summer.</span></li></ul>
+  <div class="tm-bar"><i class="b"></i><i class="r"></i><i class="h"></i></div>
+  <div class="tm-ax lab"><span>30 °C</span><span>40 °C</span><span>50 °C</span></div>
+</div>
   <div class="cols2 g12" style="margin-top:40px">
     <div><h4>The facade</h4><p>Global warming turns urban architecture into a silent trap in summer, building facades heat up to 45°C–50°C. Birds forced to nest beneath facade cladding face fatal overheating</p></div>
   </div>
@@ -429,4 +462,5 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
 })();
 </script>
 
+<script src="../m.js"></script>
 </body></html>
