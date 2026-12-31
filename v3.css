@@ -1,0 +1,43 @@
+/* ===== v3 — Anna's style, simplified after the teacher's feedback =====
+   1) the first screen shows work: one random project photo (polaroid) + who she is in one sentence
+   2) far smaller headlines everywhere (max ~80 px instead of 150–300 px)
+   3) less noise: no cursor trail, no big logo in Contact, intro said once */
+#trail{display:none!important}
+.contact .bigmark{display:none!important}
+
+/* hero */
+.v3h{min-height:100svh;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:center;padding-top:110px;padding-bottom:40px;position:relative}
+.v3h-txt{grid-column:1/span 5;align-self:center;display:flex;flex-direction:column;gap:20px;position:relative;z-index:2}
+.v3h .name{font-size:clamp(56px,6.6vw,104px)!important;margin:0!important;line-height:.88}
+.v3h .role{margin:0;font:800 clamp(22px,1.8vw,28px)/1.1 var(--disp);font-variation-settings:"opsz" 32;letter-spacing:-.03em}
+.v3h-intro{margin:0;max-width:34ch;font:500 clamp(17px,1.3vw,20px)/1.4 var(--text,"Inter");letter-spacing:-.01em;color:var(--soft,#3A3936)}
+.v3h-pic{grid-column:6/span 7;position:relative!important;display:block;justify-self:end;width:min(100%,680px,calc((100svh - 260px) * 1.33));padding:14px 14px 64px!important;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transform:rotate(1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);text-decoration:none;color:inherit;z-index:2}
+.v3h-pic:hover{transform:rotate(0) translateY(-6px)}
+#v3pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.v3h-cap{position:absolute;left:14px;right:14px;bottom:20px;display:flex;gap:14px;align-items:baseline;color:var(--ink)}
+.v3h-cap b{font-weight:600}.v3h-cap .go{margin-left:auto}
+.v3h .hint{position:absolute;right:var(--m);bottom:24px}
+/* the intro sentence now lives in the hero — About keeps its paragraph */
+.about .txt h3{display:none}
+
+/* smaller headlines (home) */
+.sechead h2{font-size:clamp(40px,4.4vw,64px)!important}
+.dcard h3{font-size:clamp(44px,4.4vw,64px)!important}
+.contact h2{font-size:clamp(48px,5.6vw,88px)!important}
+/* direction pages + cases */
+.dhead h1.disp,.dhead h1{font-size:clamp(48px,5.6vw,80px)!important;line-height:.9!important}
+h1.k-word{font-size:clamp(56px,6vw,96px)!important}
+h1.mega,#top h1{font-size:clamp(48px,5.6vw,80px)!important;line-height:.9!important;letter-spacing:-.05em!important}
+
+@media (max-width:900px){
+  .v3h{grid-template-columns:1fr;row-gap:32px;align-content:start;padding-top:96px;min-height:0}
+  .v3h-txt,.v3h-pic{grid-column:1/-1}
+  .v3h-pic{justify-self:stretch;width:100%;transform:none}
+  .v3h .name{font-size:clamp(48px,14vw,64px)!important}
+  .v3h .hint{position:static;justify-self:start}
+  .v3h-pic{padding:10px 10px 56px!important}.v3h-cap{left:10px;right:10px;bottom:16px;gap:10px;flex-wrap:wrap;row-gap:2px}.v3h-cap .go{margin-left:auto}
+  .dcard h3{font-size:40px!important}
+  .sechead h2{font-size:40px!important}
+  .contact h2,.contact h2.disp{font-size:44px!important}
+  h1.mega,#top h1,.dhead h1{font-size:clamp(40px,11vw,56px)!important}
+}
